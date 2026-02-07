@@ -1,0 +1,16 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net9.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SP2_AUS2_Database\SP2_AUS2_Database.csproj" />
+    <ProjectReference Include="..\SP2_AUS2_Tester\SP2_AUS2_Tester.csproj" />
+  </ItemGroup>
+
+</Project>

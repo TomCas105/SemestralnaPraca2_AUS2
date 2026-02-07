@@ -1,0 +1,32 @@
+﻿<Window x:Class="SP2_AUS2_GUI.HeapFileWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SP2_AUS2_GUI"
+        mc:Ignorable="d"
+        Title="HeapFileWindow" Height="450" Width="800">
+    <Grid>
+        <DockPanel DockPanel.Dock="Bottom" Margin="10">
+
+            <DockPanel DockPanel.Dock="Left" Background="White" Margin="2">
+                <TextBlock Name="TextBlock_Blocks" FontWeight="Bold" Text="Bloky" DockPanel.Dock="Top" Margin="5, 5, 0, 0"></TextBlock>
+                <DataGrid x:Name="BlocksListGrid"
+                    AutoGenerateColumns="False"
+                    SelectionMode="Single"
+                    MouseDoubleClick="BlocksListGrid_MouseDoubleClick"
+                    IsReadOnly="True">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding Path=BlockIndex}" Header="Index" Width="50"/>
+                        <DataGridTextColumn Binding="{Binding Path=PrevPtr}" Header="Prev" Width="40"/>
+                        <DataGridTextColumn Binding="{Binding Path=NextPtr}" Header="Next" Width="40"/>
+                        <DataGridTextColumn Binding="{Binding Path=ByteSizeToString}" Header="Veľkosť" Width="80"/>
+                        <DataGridTextColumn Binding="{Binding Path=ValidCount}" Header="Platné záznamy" Width="95"/>
+                        <DataGridTextColumn Binding="{Binding Path=RecordsToString}" Header="Záznamy" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </DockPanel>
+    </Grid>
+</Window>

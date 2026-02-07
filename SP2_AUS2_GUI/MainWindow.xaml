@@ -1,0 +1,83 @@
+﻿<Window x:Class="SP2_AUS2_GUI.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SP2_AUS2_GUI"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="500" Width="1000">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Orientation="Vertical" Background="LightGray">
+            <Menu Name="Menu" DockPanel.Dock="Top" Background="Gray"  BorderThickness="1" FontSize="12" Margin="1">
+                <MenuItem Header="_Súbor" Background="White">
+                    <MenuItem Header="Vytvoriť nový databázový súbor" Click="CreateNewFile"/>
+                    <MenuItem Header="Otvoriť databázový súbor" Click="OpenFile"/>
+                    <MenuItem Header="Zatvoriť databázový súbor" Click="CloseFile"/>
+                </MenuItem>
+                <MenuItem Header="_Operácie" Background="White">
+                    <MenuItem Header="Generovať dáta" Click="GenerateData"/>
+                    <Separator></Separator>
+                    <MenuItem Header="1 - Pridať PCR test" Click="Task1_InsertPCRTest"/>
+                    <MenuItem Header="2 - Zobraziť pacienta" Click="Task2_GetPersonWithTests"/>
+                    <MenuItem Header="2 - Zobraziť PCR test" Click="Task3_GetPCRTestWithPerson"/>
+                    <MenuItem Header="4 - Pridať pacienta" Click="Task4_InsertPerson"/>
+                    <MenuItem Header="4 - Odstrániť PCR test" Click="Task5_DeletePCRTest"/>
+                    <MenuItem Header="6 - Odstrániť pacienta" Click="Task6_DeletePerson"/>
+                    <MenuItem Header="7 - Upraviť pacienta" Click="Task7_UpdatePerson"/>
+                    <MenuItem Header="8 - Upraviť PCR test" Click="Task8_UpdatePCRTest"/>
+                    <Separator/>
+                    <MenuItem Header="Zobraziť všetky osoby" Click="ShowAllPersons"/>
+                    <MenuItem Header="Zobraziť všetky PCR testy" Click="ShowAllPCRTests"/>
+                    <Separator></Separator>
+                    <MenuItem Header="Vymazať všetky dáta" Click="ClearAllData"/>
+                </MenuItem>
+                <MenuItem Header="_Test" Background="White">
+                    <MenuItem Header="Zobraziť skupiny LinearnHashFile" Click="ShowGroupViews"/>
+                    <MenuItem Header="Zobraziť primárny súbor" Click="ShowPrimaryFile"/>
+                    <MenuItem Header="Zobraziť preplňujúci súbor" Click="ShowOverflowFile"/>
+                </MenuItem>
+            </Menu>
+        </StackPanel>
+
+        <DockPanel DockPanel.Dock="Bottom" Margin="10">
+            <DockPanel DockPanel.Dock="Left" Background="White" Margin="2">
+                <TextBlock Name="TextBlock_Person" FontWeight="Bold" Text="Pacienti" DockPanel.Dock="Top" Margin="5, 5, 0, 0"></TextBlock>
+                <DataGrid x:Name="PersonsListGrid"
+                            AutoGenerateColumns="False"
+                            SelectionMode="Single"
+                            MouseDoubleClick="PersonsListGrid_MouseDoubleClick"
+                            IsReadOnly="True">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding Path=ID}" Header="ID pacienta" Width="80"/>
+                        <DataGridTextColumn Binding="{Binding Path=HashCode}" Header="Hash kód" Width="80"/>
+                        <DataGridTextColumn Binding="{Binding Path=FirstName}" Header="Krstné meno"/>
+                        <DataGridTextColumn Binding="{Binding Path=LastName}" Header="Priezvisko"/>
+                        <DataGridTextColumn Binding="{Binding Path=DateOfBirth}" Header="Dátum narodenia"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+
+            <DockPanel DockPanel.Dock="Left" Background="White" Margin="2">
+                <TextBlock Name="TextBlock_PCRTest"  FontWeight="Bold" Text="PCR Testy" DockPanel.Dock="Top" Margin="5, 5, 0, 0"></TextBlock>
+                <DataGrid x:Name="TestsListGrid"
+                            AutoGenerateColumns="False"
+                            SelectionMode="Single"
+                            MouseDoubleClick="TestsListGrid_MouseDoubleClick"
+                            IsReadOnly="True">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding Path=Number}" Header="Číslo testu" Width="70"/>
+                        <DataGridTextColumn Binding="{Binding Path=HashCode}" Header="Hash kód" Width="70"/>
+                        <DataGridTextColumn Binding="{Binding Path=PersonID}" Header="ID pacienta" Width="80"/>
+                        <DataGridTextColumn Binding="{Binding Path=Date}" Header="Dátum testu"/>
+                        <DataGridTextColumn Binding="{Binding Path=Time}" Header="Čas testu"/>
+                        <DataGridTextColumn Binding="{Binding Path=ResultListDisplay}" Header="Pozitívny"/>
+                        <DataGridTextColumn Binding="{Binding Path=ValueDisplay}" Header="Hodnota testu"/>
+                        <DataGridTextColumn Binding="{Binding Path=Comment}" Header="Poznámka"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </DockPanel>
+    </DockPanel>
+</Window>

@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="SP2_AUS2_Database/SP2_AUS2_Database.csproj" Id="ec7f9ff6-2807-48ff-81ea-614e609b6646" />
+  <Project Path="SP2_AUS2_GUI/SP2_AUS2_GUI.csproj" Id="e3dc2e51-ea4a-44f5-a213-882b9f4e111b" />
+  <Project Path="SP2_AUS2_Library/SP2_AUS2_Library.csproj" />
+  <Project Path="SP2_AUS2_Tester/SP2_AUS2_Tester.csproj" />
+</Solution>

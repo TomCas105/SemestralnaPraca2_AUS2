@@ -1,0 +1,29 @@
+﻿<Window x:Class="SP2_AUS2_GUI.GroupsViewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SP2_AUS2_GUI"
+        mc:Ignorable="d"
+        Title="GroupsViewWindow" Height="450" Width="800">
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Bottom" Margin="10">
+
+            <DockPanel DockPanel.Dock="Left" Background="White" Margin="2">
+                <TextBlock Name="TextBlock_Groups" FontWeight="Bold" Text="Skupiny" DockPanel.Dock="Top" Margin="5, 5, 0, 0"></TextBlock>
+                <DataGrid x:Name="GroupsListGrid"
+                        AutoGenerateColumns="False"
+                        SelectionMode="Single"
+                        IsReadOnly="True">
+
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Binding="{Binding Path=GroupIndexToString}" Header="Index" Width="50"/>
+                        <DataGridTextColumn Binding="{Binding Path=OverflowBlockCount}" Header="Prep. bloky" Width="70"/>
+                        <DataGridTextColumn Binding="{Binding Path=GroupValidCount}" Header="Platné záznamy v zreťazení" Width="70"/>
+                        <DataGridTextColumn Binding="{Binding Path=GroupChainToString}" Header="Zreťazenie" Width="*"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </DockPanel>
+    </DockPanel>
+</Window>

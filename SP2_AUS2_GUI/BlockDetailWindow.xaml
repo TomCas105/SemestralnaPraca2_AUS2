@@ -1,0 +1,29 @@
+﻿<Window x:Class="SP2_AUS2_GUI.BlockDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SP2_AUS2_GUI"
+        mc:Ignorable="d"
+        Title="BlockDetailWindow" Height="450" Width="800">
+    <DockPanel DockPanel.Dock="Bottom" Margin="10">
+
+        <DockPanel DockPanel.Dock="Left" Background="White" Margin="2">
+            <TextBlock Name="TextBlock_Persons" FontWeight="Bold" Text="Osoby" DockPanel.Dock="Top" Margin="5, 5, 0, 0"></TextBlock>
+            <DataGrid x:Name="PersonsListGrid"
+                    AutoGenerateColumns="False"
+                    SelectionMode="Single"
+                    IsReadOnly="True">
+
+                <DataGrid.Columns>
+                    <DataGridTextColumn Binding="{Binding Path=Index}" Header="Index" Width="50"/>
+                    <DataGridTextColumn Binding="{Binding Path=ID}" Header="ID" Width="100"/>
+                    <DataGridTextColumn Binding="{Binding Path=Valid}" Header="Platnosť záznamu" Width="105"/>
+                    <DataGridTextColumn Binding="{Binding Path=FirstName}" Header="Krstné meno" Width="*"/>
+                    <DataGridTextColumn Binding="{Binding Path=LastName}" Header="Priezvisko" Width="*"/>
+                    <DataGridTextColumn Binding="{Binding Path=DateOfBirth}" Header="Dátum narodenia" Width="120"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </DockPanel>
+</Window>

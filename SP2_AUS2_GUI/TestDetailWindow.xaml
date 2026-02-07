@@ -1,0 +1,34 @@
+﻿<Window x:Class="SP2_AUS2_GUI.TestDetailWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SP2_AUS2_GUI"
+        mc:Ignorable="d"
+        Title="TestDetailWindow" Height="450" Width="800">
+    <Grid Margin="10">
+        <StackPanel>
+            <TextBlock Text="Číslo testu:"/>
+            <TextBox Text="{Binding Number, Mode=OneWay}" IsReadOnly="True"/>
+            <TextBlock Text="ID pacienta:"/>
+            <TextBox Text="{Binding PersonID, Mode=OneWay}" IsReadOnly="True"/>
+            <TextBlock Text="Dátum testu:"/>
+            <TextBox Text="{Binding Date, Mode=OneWay}" IsReadOnly="True"/>
+            <TextBlock Text="Čas testu:"/>
+            <TextBox Text="{Binding Time, Mode=OneWay}" IsReadOnly="True"/>
+            <TextBlock Text="Pozitívny:"/>
+            <TextBox Text="{Binding ResultDetailDisplay, Mode=OneWay}" IsReadOnly="True"/>
+            <TextBlock Text="Hodnota testu:"/>
+            <TextBox Text="{Binding ValueDisplay, Mode=OneWay}" IsReadOnly="True"/>
+            <TextBlock Text="Poznámka:"/>
+            <TextBox Text="{Binding Comment, Mode=OneWay}" IsReadOnly="True"/>
+            <TextBlock Text="Pacient" Margin="0,5,0,0"/>
+            <TextBlock Text="Krstné meno:"/>
+            <TextBox Text="{Binding PersonFirstName, Mode=OneWay}" IsReadOnly="True"/>
+            <TextBlock Text="Priezvisko:"/>
+            <TextBox Text="{Binding PersonLastName, Mode=OneWay}" IsReadOnly="True"/>
+            <TextBlock Text="Dátum narodenia:"/>
+            <TextBox Text="{Binding PersonDateOfBirth, Mode=OneWay}" IsReadOnly="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
